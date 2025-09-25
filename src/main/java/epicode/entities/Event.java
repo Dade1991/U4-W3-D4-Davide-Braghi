@@ -6,24 +6,26 @@ import java.util.List;
 
 @Entity
 @Table(name = "eventi")
-public class Event {
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+
+public abstract class Event {
     @Id
     @GeneratedValue
-    private long id;
+    protected long id;
 
-    private String titolo;
-    private LocalDate dataEvento;
-    private String descrizione;
+    protected String titolo;
+    protected LocalDate dataEvento;
+    protected String descrizione;
     @Enumerated(EnumType.STRING)
-    private TipoEvento tipoEvento;
-    private int numeroMassimoPartecipanti;
+    protected TipoEvento tipoEvento;
+    protected int numeroMassimoPartecipanti;
 
     @ManyToOne
     @JoinColumn(name = "luogo_evento_id")
-    private Location luogoEvento;
+    protected Location luogoEvento;
 
     @OneToMany(mappedBy = "evento", cascade = CascadeType.REMOVE)
-    private List<Attendance> listaPartecipazioni;
+    protected List<Attendance> listaPartecipazioni;
 
     public Event() {
     }
