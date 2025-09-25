@@ -5,7 +5,10 @@ import epicode.dao.AttendancesDAO;
 import epicode.dao.EventsDAO;
 import epicode.dao.LocationsDAO;
 import epicode.dao.PeopleDAO;
-import epicode.entities.*;
+import epicode.entities.Attendance;
+import epicode.entities.Event;
+import epicode.entities.Location;
+import epicode.entities.Person;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
@@ -15,7 +18,7 @@ import java.util.Locale;
 import java.util.Random;
 
 public class Application {
-    private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory("u4d13");
+    private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory("U4-W3-D4-Davide-Braghi");
 
     public static void main(String[] args) {
         EntityManager em = emf.createEntityManager();
@@ -34,7 +37,7 @@ public class Application {
         Location location2 = new Location(faker.address().city(), faker.address().cityName());
         // locationsDAO.save(location2);
 
-        Person person1 = new Person(faker.name().firstName(), faker.name().lastName(), faker.internet().emailAddress(),  LocalDate.now(), rndm.nextInt(0, 2) == 0 ? 'M' : 'F');
+        Person person1 = new Person(faker.name().firstName(), faker.name().lastName(), faker.internet().emailAddress(), LocalDate.now(), rndm.nextInt(0, 2) == 0 ? 'M' : 'F');
         // peopleDAO.save(person1);
 
 /*        for (int i = 0; i < 20; i++) {
@@ -70,5 +73,5 @@ public class Application {
 
         em.close();
         emf.close();
-   }
+    }
 }
